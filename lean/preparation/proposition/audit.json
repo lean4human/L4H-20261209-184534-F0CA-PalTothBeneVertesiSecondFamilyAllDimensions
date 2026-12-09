@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. The arXiv v4 abstract and Appendix G.2 place the construction in dimensions d at least two.",
+      "clause": "all-dimensions",
+      "conclusion": "The desired existence is the positive proposition. Its five witnesses simultaneously satisfy the six conjuncts of IsSecondFamilyData.",
+      "definitions": "The finite index range from zero through d minus one is Fin d. The real and complex fields and the product shield index are preserved in the witness types.",
+      "dependencies": "Section V, p. 9 states the all-dimensions belief. Definition 2 and Eqs. (50)–(64) give the content required of the witnesses.",
+      "hypotheses": "The hypothesis is 2 ≤ d. An integer dimension with that bound corresponds to the same natural number in Lean.",
+      "nonvacuity": "The dimension range includes the examples in Appendix G and dimensions such as five that those two example families leave open.",
+      "quantifiers": "The outer universal quantifies over integer shield dimensions d at least two. Five witness families are chosen for each such d.",
+      "scope_and_credit": "The arXiv v4 authors formulate the existence belief and give the examples. TrureTuring result at the pinned revision establishes the full-data existence claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal entries of the product must be one and the off-diagonal entries zero, including when d equals two.",
+      "clause": "orthogonal-matrices",
+      "conclusion": "Every column has squared norm one and each distinct pair of columns has dot product zero.",
+      "definitions": "The square matrix q k has real entries. Transpose, matrix multiplication and matrix one express the ordinary real column Gram matrix.",
+      "dependencies": "Eq. (52) uses j for the family index and k for a column. Eq. (55) renames the family index to k and the column to j.",
+      "hypotheses": "The condition holds for every member of the family at any allowed dimension, with no further restriction on k.",
+      "nonvacuity": "At each index k there are d unit columns, so a zero matrix cannot serve as a witness for this conjunct.",
+      "quantifiers": "For every family index k in Fin d and both matrix indices in Fin d, the matrix identity holds entrywise.",
+      "scope_and_credit": "Definition 2 and Eqs. (51)–(52) supply orthogonality. The target requires d real square matrices with that property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The m equals n case enforces normalization. The distinct-label case makes their dot product zero.",
+      "clause": "orthonormal-directions",
+      "conclusion": "The Kronecker delta written as an equality test imposes both unit norm and pairwise orthogonality.",
+      "definitions": "The coordinates of the real vector qbar m are along the d fixed basis vectors indexed by k in Eq. (55).",
+      "dependencies": "Eq. (56) names the normalized directions in the d-dimensional span described immediately after Eq. (55).",
+      "hypotheses": "The direction vectors are real, normalized and pairwise orthogonal as in the discussion preceding Eq. (56).",
+      "nonvacuity": "There are d unit vectors in a real space of dimension d, yielding a basis of the direction space.",
+      "quantifiers": "For every ordered pair m,n in Fin d, the dot product is taken over all k in Fin d.",
+      "scope_and_credit": "The source requires d directions. The orthogonality, factorization and multiplicity conjuncts together ensure every direction occurs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients yield zero stacked vectors. A unit qbar direction ensures a nonzero coefficient yields a nonzero stacked vector.",
+      "clause": "coefficient-factorization",
+      "conclusion": "As k ranges over Fin d, the equality expresses the entire vector relation in Eq. (57).",
+      "definitions": "The stacked vector at i,j has coordinates q k i j. Its scalar coefficient a i j is the paper’s S_ij.",
+      "dependencies": "Eq. (55) defines the stacked coordinates and Eq. (57) expresses their factorization along a labeled normalized direction.",
+      "hypotheses": "The coordinate relation applies also to zero coefficients, where a label can be assigned arbitrarily in the nonempty index set.",
+      "nonvacuity": "The orthogonality of q k forces some nonzero stacked coordinates, so the zero branch cannot cover every pair.",
+      "quantifiers": "The equality covers every i,j,k in Fin d, with a single label and a single real coefficient for each ordered pair i,j.",
+      "scope_and_credit": "The source specifies the zero and nonzero cases for each stacked vector. Labels on zero coefficients play no role in Eqs. (59) and (63).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient never enters the subtype. A pair with the relevant label and nonzero coefficient contributes once.",
+      "clause": "label-multiplicity",
+      "conclusion": "The cardinality in the source formula for N_m agrees with the subtype cardinality in Lean.",
+      "definitions": "The finite subtype has exactly the pairs with nonzero coefficient and label m, which form Xi_m in the paper.",
+      "dependencies": "The supporting coordinates are the fibers in Eq. (59) and the text after Eq. (60), with factorization from Eq. (57).",
+      "hypotheses": "The count is a natural cardinality on the full finite pair index, with support determined by the real coefficient and label.",
+      "nonvacuity": "Whenever the square law uses this cardinality, the pair in the law is an explicit member of the counted set.",
+      "quantifiers": "The definition counts ordered pairs for each label m in Fin d, independently of the pair triggering the square law.",
+      "scope_and_credit": "This is the multiplicity from the paper’s second-family construction. The natural count is coerced to the reals in the square law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients are excluded from the count and from the square law. The law is applied only with a positive denominator.",
+      "clause": "multiplicity-and-square-law",
+      "conclusion": "For every occupied label the squared coefficient is d divided by its multiplicity. Over the reals this gives the two signs of the positive magnitude in Eqs. (58)–(60).",
+      "definitions": "The finite subtype counted at lines 7–9 consists of ordered pairs with a nonzero coefficient and label m, precisely the coordinates in Xi_m.",
+      "dependencies": "Eqs. (58)–(61) give the magnitude, fiber and consistency relation. The Lean conditional square law at lines 31–32 uses the anchored cardinality.",
+      "hypotheses": "A pair to which the law applies belongs to the fiber counted in the denominator, which therefore has at least one element.",
+      "nonvacuity": "The total squared coefficient mass equals d squared by matrix orthogonality, stacked factorization and unit directions. Each occupied label contributes d, so all d labels occur.",
+      "quantifiers": "Multiplicity is counted for each m. The square law in Target.lean lines 31–32 applies to each pair i,j with a nonzero coefficient.",
+      "scope_and_credit": "The count preserves the source’s sign and normalization requirement in full dimension. The square law permits both signs of each nonzero coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices force squared norm one. Distinct indices force zero inner product, including in the smallest allowed dimension.",
+      "clause": "shield-inner-product",
+      "conclusion": "The product sum equals the Kronecker delta with both normalization and mutual orthogonality present.",
+      "definitions": "Removing the common unit ket |01〉 leaves complex coordinates in the shield space. The complex star conjugates the first vector.",
+      "dependencies": "Eq. (53) and its preceding text give the sector and orthonormality. Target.lean lines 25–27 specify the complex product indexing.",
+      "hypotheses": "The source explicitly requires orthonormal s vectors in the fixed sector following Eq. (52) and in Eq. (53).",
+      "nonvacuity": "The unit common factor preserves all inner products. The d vectors must each be nonzero in a shield of dimension d squared.",
+      "quantifiers": "For all shield labels m,n in Fin d, the inner product sums over the complete ordered product index Fin d × Fin d.",
+      "scope_and_credit": "The condition is on the shield coordinates of the eigenvectors used in the source’s Definition 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient or an unequal label yields zero. The positive dimension ensures that the square root used for normalization is nonzero.",
+      "clause": "derived-t-vectors",
+      "conclusion": "The resulting complex array is the coordinate form of the finite sum defining t_m in Eq. (63).",
+      "definitions": "The conditional tests membership in Xi_m. It places the complex image of the real coefficient divided by the positive square root of d on that support.",
+      "dependencies": "This definition uses the fiber from Eqs. (59)–(60) and removes the fixed key ket from the sum in Eq. (63).",
+      "hypotheses": "Dimension d is at least two. The value can be nonzero only where a i j is nonzero and the label is m.",
+      "nonvacuity": "Every label occurs by the total mass check. The square law gives each t vector squared norm one and the support sets are disjoint.",
+      "quantifiers": "The coordinate rule derives one vector for every m in Fin d and a coordinate for each ordered pair i,j in that vector.",
+      "scope_and_credit": "The source derives t from the orthogonal matrix data, so Lean computes it from a and μ within the projector equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal second coordinates are unchanged by the swap. For distinct ones the corresponding crossed indices are used without conjugation.",
+      "clause": "shield-partial-transpose",
+      "conclusion": "Evaluation gives M at row (i,j prime) and column (i prime,j), exactly the coordinate expression in the frozen assumptions.",
+      "definitions": "The operation keeps both first coordinates and exchanges the second coordinates of the row and column.",
+      "dependencies": "The paper defines Γ for the BB prime subsystem near Eq. (5), fixes the sector in Eq. (53), and displays the exchanged indices in Eq. (G15).",
+      "hypotheses": "The shield tensor factor for the second party is B prime. Transposing the B key factor fixes its diagonal projector inside the shared |01〉 sector.",
+      "nonvacuity": "Both second-factor indices can take distinct values because d is at least two, so the operation imposes the actual partial-transpose convention.",
+      "quantifiers": "The coordinate rule acts on every row pair p and column pair q in the full product indexing of the shield matrix.",
+      "scope_and_credit": "The restriction of the paper’s bipartite operation to this fixed sector is precisely the shield operation in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same equality is required at d equals two and in all larger dimensions. The special cases in Appendix G satisfy this same condition.",
+      "clause": "projector-equality",
+      "conclusion": "The partial transpose of the s outer-product sum equals the t outer-product sum, with Γ applied to the s side as in Eq. (64).",
+      "definitions": "The outer product at row x and column y multiplies the x coordinate by the conjugate of the y coordinate.",
+      "dependencies": "Eq. (64) combines the construction in Eq. (50), the fixed sector Eq. (53) and the t definition Eq. (63).",
+      "hypotheses": "Use the orthonormal s family in the fixed sector and the t family determined from the coefficient support and square law.",
+      "nonvacuity": "Orthonormality makes the s sum a rank d projector. The t support and normalization give a nonzero right-hand projector of the same rank.",
+      "quantifiers": "Each side sums across all d labels, and equality is imposed across every pair of shield matrix indices.",
+      "scope_and_credit": "The equality supplies a premise for the paper’s PPT derivation. Quantum Fisher information, extremality and global optimization are separate source claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b9f83ef0ea73fed8868e7e6010dbbd43bb5cb0da3ae79fcd6274b110340efd0",
+  "repository": "lean4human/L4H-20261209-184534-F0CA-PalTothBeneVertesiSecondFamilyAllDimensions",
+  "reviewer_operation": "site-review-qHVwwjPGaaQY8yb9aKFJxtDHU11rDMsLnqmCtZTZ2jY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete source obligation is the all-dimensions belief on p. 9 instantiated with the matrix and shield conditions of Definition 2 and Eqs. (50)–(64). The six conjuncts and their finite domains are explicit. The occupied-label requirement follows from the squared-mass identity in Eq. (61), and the fixed |01〉 factor preserves inner products and reduces BB prime transpose to the second shield index. Appendix G covers only the author examples and the pinned TrureTuring theorem covers the full existence scope.",
+  "source_digest": "68f8d195253d999b3e60bd2771d475778e9af508b08b07f7640acaebce088b7a",
+  "target_id": "proposition"
+}
