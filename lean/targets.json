@@ -24,6 +24,30 @@
           "value": "每个屏蔽维数下的数据存在性补足了论文第二种二体 PPT 态构造的前提。对式 (3) 的哈密顿量，原文推导的量子费希尔信息为 $16\\sqrt d/(1+\\sqrt d)$，在 $d\\ge 2$ 时超过可分态上界 $8$。"
         }
       },
+      "review": {
+        "boundary_cases": "The first dimension is two. A zero coefficient contributes zero to the stack and every t vector and it is excluded from the multiplicity count.",
+        "correspondence": {
+          "conclusion": "For each such d there exist five families of witnesses satisfying all six conditions jointly.",
+          "correspondence": "Eq. (52) becomes matrix orthogonality with the index convention of Eq. (55). Eqs. (56)–(61) give orthonormal directions, labeled factorization and the square law. Eq. (53) and Eqs. (63)–(64) give the shield conditions.",
+          "definitions": "Fin d indexes real matrices, real normalized directions, labels, real coefficients and complex product shield coordinates. Multiplicity, t vectors and second-factor partial transpose denote the operations in Eqs. (59), (63) and (64).",
+          "hypotheses": "Each of the two shield factors has dimension d and d is at least two. The six conditions are obligations of the five witness families under this dimension bound.",
+          "reviewer": "site-review-qHVwwjPGaaQY8yb9aKFJxtDHU11rDMsLnqmCtZTZ2jY",
+          "scope": "The target formalizes existence of the second-family construction data. Eq. (2) is a consequence derived by the paper for the constructed states and Conjecture 1 asks a further optimization question.",
+          "source_statement": "ArXiv:2002.12409v4, Section V, p. 9 right column opens with the existence belief, repeated on p. 2. Definition 2 and Eqs. (50)–(64), pp. 7–8, specify the data."
+        },
+        "dependencies": "The frozen target imports Mathlib. The source correspondence uses Definition 2, Eqs. (50)–(64), the BB prime convention near Eq. (5), and the product-index exchange in Eq. (G15).",
+        "domains": "The dimension is a natural number at least two, the matrix and direction coordinates are real, and the shield coordinates are complex over Fin d × Fin d.",
+        "evidence": {
+          "audit_sha256": "685a336b25d6b80b0e95e0b64bfb0860bc8bbbab37b5a433c93913aff88f7e3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b9f83ef0ea73fed8868e7e6010dbbd43bb5cb0da3ae79fcd6274b110340efd0"
+        },
+        "nonvacuity": "Every orthogonal matrix has squared entry mass d, while each occupied direction contributes total mass d. Thus all d direction labels occur and each nonzero-coefficient denominator is positive.",
+        "preparer": "site-publication-de3b4d5e0be970629ab27e001326327888beb345",
+        "reviewer": "site-review-qHVwwjPGaaQY8yb9aKFJxtDHU11rDMsLnqmCtZTZ2jY",
+        "source_sha256": "68f8d195253d999b3e60bd2771d475778e9af508b08b07f7640acaebce088b7a",
+        "target_digest": "b3b670fe54f64c9dd69a2f2853bc91851b9501c914d948664be1ad1c7498f9ea"
+      },
       "source": {
         "authors": [
           "Károly F. Pál",
@@ -37,7 +61,7 @@
         "revision": "de3b4d5e0be970629ab27e001326327888beb345",
         "sha256": "68f8d195253d999b3e60bd2771d475778e9af508b08b07f7640acaebce088b7a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b3b670fe54f64c9dd69a2f2853bc91851b9501c914d948664be1ad1c7498f9ea"
     }
   }
